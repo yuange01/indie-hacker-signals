@@ -21,6 +21,9 @@ export function NewsletterCard() {
           <button className="h-11 bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800" type="button">
             Join the digest
           </button>
+          <p className="text-xs leading-5 text-emerald-800">
+            MVP mode: connect this form to Resend, Buttondown, or Beehiiv when you are ready to collect subscribers.
+          </p>
         </form>
       </div>
     </section>

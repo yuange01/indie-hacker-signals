@@ -83,6 +83,44 @@ export default async function SignalPage({ params }: PageProps) {
           <DetailBlock title="Source types" body={signal.sourceTypes.join(", ")} />
         </section>
 
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold text-slate-950">Source links</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {signal.sourceUrls.map((url) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                className="border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-emerald-700 hover:text-emerald-700"
+              >
+                {new URL(url).hostname.replace("www.", "")}
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-8 border border-slate-200 bg-slate-50 p-5">
+          <h2 className="text-lg font-semibold text-slate-950">Validation checklist</h2>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {[
+              "Find 10 recent public complaints",
+              "Interview 5 target users",
+              "Identify a manual workaround",
+              "Test a landing page or waitlist",
+              "Estimate first-channel distribution",
+              "Define a paid MVP under 2 weeks",
+            ].map((item) => (
+              <div key={item} className="flex gap-3 text-sm text-slate-700">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center border border-emerald-600 text-xs font-semibold text-emerald-700">
+                  ✓
+                </span>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="mt-8 border-t border-slate-200 pt-6">
           <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">Disclaimer</p>
           <p className="mt-2 text-sm leading-6 text-slate-600">

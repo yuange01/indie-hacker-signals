@@ -6,6 +6,8 @@ import { signals } from "@/lib/signals";
 
 const featuredSignals = [...signals].sort((a, b) => b.opportunityScore - a.opportunityScore).slice(0, 3);
 const latestSignals = [...signals].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+const strongSignals = signals.filter((signal) => signal.opportunityScore >= 80).length;
+const categoryCount = new Set(signals.map((signal) => signal.category)).size;
 
 export default function Home() {
   return (
@@ -40,6 +42,11 @@ export default function Home() {
           <div className="mt-8">
             <CategoryLinks />
           </div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+            <Metric label="Curated signals" value={`${signals.length}`} />
+            <Metric label="Strong signals" value={`${strongSignals}`} />
+            <Metric label="Categories tracked" value={`${categoryCount}`} />
+          </div>
         </div>
       </section>
 
@@ -60,6 +67,22 @@ export default function Home() {
         <NewsletterCard />
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+        <div className="grid gap-4 border border-slate-200 bg-white p-6 md:grid-cols-[280px_1fr]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">Scoring model</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">How each opportunity is ranked</h2>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {["Pain intensity", "Frequency", "Willingness to pay", "Buildability", "Distribution", "Competition gap"].map((item) => (
+              <div key={item} className="border border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-700">
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
         <div className="mb-6">
           <h2 className="text-2xl font-semibold tracking-tight text-slate-950">Latest signals</h2>
@@ -69,6 +92,15 @@ export default function Home() {
           {latestSignals.map((signal) => <SignalCard key={signal.slug} signal={signal} />)}
         </div>
       </section>
+    </div>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="border border-slate-200 bg-slate-50 p-4">
+      <p className="text-2xl font-semibold text-slate-950">{value}</p>
+      <p className="mt-1 text-sm text-slate-600">{label}</p>
     </div>
   );
 }
