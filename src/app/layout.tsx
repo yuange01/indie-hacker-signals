@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://indie-hacker-signals.vercel.app"),
+  metadataBase: new URL("https://indie-hacker-signals.com"),
   title: {
     default: "Indie Hacker Signals - Startup Ideas and Market Signals for Solo Founders",
     template: "%s - Indie Hacker Signals",
